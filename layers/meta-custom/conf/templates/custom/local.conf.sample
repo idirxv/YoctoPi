@@ -1,4 +1,9 @@
-MACHINE ??= "raspberrypi4-64"
+# MACHINE ??= "raspberrypi4-64"
+# RPI_USE_U_BOOT = "1"
+# GPU_MEM = "256"
+
+# MACHINE ??= "rockchip-rk3588s-rock-5c"
+# INHERIT:append = " rockchip-image"
 
 DISTRO ?= "yoctopi"
 PACKAGE_CLASSES ?= "package_ipk"
@@ -23,13 +28,9 @@ IMAGE_FSTYPES:remove = " wic.bz2"
 IMAGE_FSTYPES:append = " wic.gz"
 IMAGE_FSTYPES:append = " wic"
 
-# RPi extras
-RPI_USE_U_BOOT = "1"
-GPU_MEM = "256"
-
 # Multi-core build
-# BB_NUMBER_THREADS = "6"
-# PARALLEL_MAKE = "-j 6"
+# BB_NUMBER_THREADS = "4"
+# PARALLEL_MAKE = "-j 4"
 
 # Ignore meta-security layer warning
 SKIP_META_SECURITY_SANITY_CHECK = "1"
@@ -37,9 +38,16 @@ SKIP_META_SECURITY_SANITY_CHECK = "1"
 # ypiuser password hash ("pass" by default)
 # YPI_PASSWORD_HASH = ""
 
+# Set rootfs on SATA/USB hard drive (get PARTUUID with: sudo blkid /dev/sda1)
+# YPI_ROOTFS_PARTUUID = "xxxxxxxx-xxxx"
+
 # Custom SSH port
 # SSH_PORT = "2222"
 
 # SSH Public Key
 # IMAGE_INSTALL:append = " ssh-keys"
 # SSH_PUBLIC_KEY = "ssh-rsa AAAAB3... user@host"
+
+# Cache directories
+# DL_DIR = "/data/Yocto_DL"
+# SSTATE_DIR = "/data/Yocto_SSTATE"
