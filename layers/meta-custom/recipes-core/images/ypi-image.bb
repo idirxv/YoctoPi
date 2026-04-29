@@ -69,6 +69,7 @@ IMAGE_INSTALL:append = " \
     resize-rootfs \
     rsyslog \
     sudo \
+    unrar \
 "
 
 # Add user creation
