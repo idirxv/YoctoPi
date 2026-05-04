@@ -1,5 +1,8 @@
 require recipes-core/images/core-image-base.bb
 
+YPI_ROOTFS_PARTUUID ?= ""
+WKS_FILE = "${@'generic-gptdisk-sata.wks.in' if d.getVar('YPI_ROOTFS_PARTUUID') else 'generic-gptdisk.wks.in'}"
+
 # --- Core Settings ---
 # Enable SSH
 IMAGE_FEATURES += "ssh-server-openssh"

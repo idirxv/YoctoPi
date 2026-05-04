@@ -1,0 +1,8 @@
+# GPT disk image for Rockchip boards with rootfs on SATA/USB.
+# No rootfs partition — rootfs is on external SATA/USB drive.
+
+bootloader --ptable gpt
+part --source rawcopy --sourceparams="file=idblock.img" --align 32 --no-table
+part --source rawcopy --sourceparams="file=uboot.img" --part-name uboot --offset 2M
+part --source rawcopy --sourceparams="file=trust.img" --part-name trust --align 4
+part --source rawcopy --sourceparams="file=boot.img" --part-name boot --align 4
